@@ -1,0 +1,53 @@
+/* @keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 4px #00ff41,
+      0 0 11px #00ff41,
+      0 0 19px #00ff41,
+      0 0 40px #0fa,
+      0 0 80px #0fa,
+      0 0 90px #0fa,
+      0 0 100px #0fa,
+      0 0 150px #0fa;
+  }
+  20%, 24%, 55% {        
+    text-shadow: rgb(255, 255, 255);
+  }
+}
+
+.name-animation {
+  animation: flicker 3s infinite alternate;
+  transition: all 0.5s;
+}
+
+.title::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 2px;
+  background: #00ff41;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    width: 50px;
+    opacity: 1;
+  }
+  50% {
+    width: 100px;
+    opacity: 0.5;
+  }
+  100% {
+    width: 50px;
+    opacity: 1;
+  }
+}
+
+
+
+
+ */

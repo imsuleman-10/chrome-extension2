@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAM Ali</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/icons.css">
+  <style>
+    :root {
+      /* Dark Theme Palette */
+      --bg-dark: #0b0c10;
+      --glass-bg: rgba(31, 40, 51, 0.7);
+      --glass-border: rgba(102, 252, 241, 0.2);
+      --accent-color: #66fcf1; /* Cyan Neon */
+      --text-main: #ffffff;
+      --text-muted: #c5c6c7;
+      --glow-color: rgba(102, 252, 241, 0.3);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: var(--bg-dark);
+      /* Subtle radial gradient background */
+      background-image: radial-gradient(circle at 50% 10%, #1f2833 0%, #0b0c10 70%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Typography & Header */
+    .container {
+      text-align: center;
+      color: var(--text-main);
+      padding-top: 8vh;
+      position: relative;
+      z-index: 2;
+    }
+
+    .name-header {
+      font-family: 'Courier New', Courier, monospace; /* Monospace for dev feel */
+      font-size: 3.8rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -1.5px;
+      background: linear-gradient(135deg, #fff 0%, #66fcf1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0px 4px 20px rgba(102, 252, 241, 0.15);
+    }
+
+    .role-badge {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.1rem;
+      color: var(--accent-color);
+      background: rgba(102, 252, 241, 0.05);
+      padding: 6px 18px;
+      border-radius: 4px;
+      border: 1px solid rgba(102, 252, 241, 0.2);
+      box-shadow: 0 0 10px rgba(102, 252, 241, 0.05);
+    }
+
+    /* Beautified Search Container */
+    .search-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin: 40px auto 0;
+    }
+
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px; /* Fully rounded pill shape */
+      padding: 0 25px;
+      height: 65px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .search-wrapper:focus-within {
+      background: rgba(31, 40, 51, 0.9);
+      border-color: var(--accent-color);
+      box-shadow: 0 0 25px var(--glow-color);
+      transform: translateY(-2px);
+    }
+
+    #search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.2rem;
+      outline: none;
+      height: 100%;
+      padding-right: 15px;
+      font-weight: 300;
+    }
+
+    #search-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    /* Search Button */
+    .search-button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      padding: 10px;
+      border-radius: 50%;
+    }
+
+    .search-button:hover {
+      color: var(--accent-color);
+      background: rgba(102, 252, 241, 0.1);
+      transform: scale(1.05);
+    }
+
+    /* Suggestions Dropdown */
+    .suggestions-dropdown {
+      position: absolute;
+      top: 75px;
+      left: 20px;
+      right: 20px;
+      background: rgba(11, 12, 16, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      z-index: 10;
+      display: none;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      text-align: left;
+    }
+
+    .suggestions-dropdown ul {
+      list-style: none;
+      padding: 10px 0;
+      margin: 0;
+    }
+
+    .suggestions-dropdown li {
+      padding: 14px 30px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 16px;
+      transition: all 0.2s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .suggestions-dropdown li:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--accent-color);
+      border-left: 3px solid var(--accent-color);
+      padding-left: 35px;
+    }
+
+    /* Shortcuts Styling */
+    .shortcuts {
+      margin-top: 4rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .shortcut {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text-muted);
+        transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        padding: 7px;
+        border-radius: 10px;
+    }
+
+    .shortcut:hover {
+        transform: translateY(-8px);
+        color: var(--text-main);
+    }
+    
+    .shortcut:hover .icon-img img {
+        filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
+    }
+
+    .icon-img img {
+        transition: filter 0.3s ease;
+    }
+
+    .shortcut span {
+        margin-top: 10px;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="tech-canvas"></canvas>
+  
+  <div class="container">
+    <h1 class="name-header">Suleman Mughal</h1>
+    <div class="role-badge">&lt; Software Engineer /&gt;</div>
+    
+    <div class="search-container">
+      <form id="search-form" class="search-box" action="https://www.google.com/search" method="get">
+        <div class="search-wrapper">
+          <input type="text" id="search-input" name="q" placeholder="Commit your query here, Sam." autofocus autocomplete="off">
+          
+          <button type="submit" class="search-button">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 0 0-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+          </button>
+        </div>
+        <div id="suggestions-box" class="suggestions-dropdown"></div>
+      </form>
+    </div>
+
+    <div class="shortcuts">
+      <a href="https://facebook.com" class="shortcut">
+        <div class="icon-img"><img src="images/facebook.png" alt="" height="37px"></div>
+        <span>Facebook</span>
+      </a>
+      <a href="https://youtube.com" class="shortcut">
+        <div class="icon-img"><img src="images/youtube.png" alt="" height="37px"></div>
+        <span>YouTube</span>
+      </a>
+      <a href="https://instagram.com" class="shortcut">
+        <div class="icon-img"><img src="images/instagram.png" alt="" height="37px"></div>
+        <span>Instagram</span>
+      </a>
+      <a href="https://tiktok.com" class="shortcut">
+        <div class="icon-img"><img src="images/tiktok.png" alt="" height="37px"></div>
+        <span>Tiktok</span>
+      </a>
+      <a href="https://linkedin.com" class="shortcut">
+        <div class="icon-img"><img src="images/linkedin.png" alt="" height="37px"></div>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://chatgpt.com/" class="shortcut">
+        <div class="icon-img"><img src="images/icons8-chatgpt-500.png" alt="" height="37px"></div>
+        <span>ChatGPT</span>
+      </a>
+      <a href="https://chat.deepseek.com/" class="shortcut">
+        <div class="icon-img"><img src="images/deepseek-color.png" alt="" height="35px"></div>
+        <span>Deepseek</span>
+      </a>
+      <a href="https://gemini.google.com/app" class="shortcut">
+        <div class="icon-img"><img src="images/gemini.png" alt="" height="35px"></div>
+        <span>Gemini</span>
+      </a>
+      <a href="https://lms.uet.edu.pk/web" class="shortcut">
+        <div class="icon-img"><img src="images/uet_logo.png" alt="" height="44px"></div>
+        <span>UET_LMS</span>
+      </a>
+      <a href="https://lms.hunarmandpunjab.org.pk/" class="shortcut">
+        <div class="icon-img"><img src="images/lms.png" alt="" height="42px"></div>
+        <span>Hunarmand</span>
+      </a>
+      <a href="https://moviebox.ph/" class="shortcut">
+        <div class="icon-img"><img src="images/moviebox.png" alt="" height="34px"></div>
+        <span>MovieBox</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="scripts/tech-background.js"></script>
+    
+<script>
+  const searchForm = document.getElementById('search-form');
+  const searchInput = document.getElementById('search-input');
+  const suggestionsBox = document.getElementById('suggestions-box');
+
+  // --- 1. SEARCH LOGIC ---
+  const performSearch = (query) => {
+    if (query.trim()) {
+        const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+        if (typeof chrome !== 'undefined' && chrome.tabs) {
+            chrome.tabs.create({ url: url });
+        } else {
+            window.location.href = url;
+        }
+    }
+  };
+
+  searchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    performSearch(searchInput.value);
+  });
+
+  // --- 2. AUTO-SUGGESTIONS ---
+  searchInput.addEventListener('input', async () => {
+    const query = searchInput.value.trim();
+    if (!query) { suggestionsBox.style.display = 'none'; return; }
+    try {
+        const response = await fetch(`https://suggestqueries.google.com/complete/search?client=chrome&q=${encodeURIComponent(query)}`);
+        const data = await response.json();
+        const suggestions = data[1];
+        suggestionsBox.innerHTML = '';
+        if (suggestions.length > 0) {
+            const ul = document.createElement('ul');
+            suggestions.slice(0, 6).forEach(sugg => {
+                const li = document.createElement('li');
+                li.textContent = sugg;
+                li.onclick = () => { searchInput.value = sugg; performSearch(sugg); };
+                ul.appendChild(li);
+            });
+            suggestionsBox.appendChild(ul);
+            suggestionsBox.style.display = 'block';
+        } else {
+            suggestionsBox.style.display = 'none';
+        }
+    } catch (err) { console.error("Suggestions error:", err); }
+  });
+
+  // Close suggestions on click outside
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-container')) suggestionsBox.style.display = 'none';
+  });
+</script>
+</body>
+</html>

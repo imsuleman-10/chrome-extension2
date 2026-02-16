@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Suleman AI Dashboard",
+  "version": "1.1",
+  "permissions": [
+    "offscreen",
+    "tabs",
+    "storage"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["offscreen.html", "offscreen.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
